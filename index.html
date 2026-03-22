@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Basketball Culture Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #0b0b0b;
+    color: white;
+}
+
+/* HEADER CORREGIDO: Menu a la izquierda */
+header {
+    position: fixed;
+    width: 100%;
+    box-sizing: border-box;
+    top: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: flex-start; /* Alinea todo al inicio (izquierda) */
+    align-items: center;
+    padding: 15px 30px;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-right: 40px; /* Espacio entre el título y el inicio del menú */
+}
+
+/* MENÚ */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+nav a {
+    margin-right: 25px; /* Margen a la derecha para separar los links */
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    font-size: 14px;
+}
+
+/* línea animada */
+nav a::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    background: #ff7a00;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* SECCIONES */
+.section {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding: 120px 60px;
+    min-height: 100vh;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s ease;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.section.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+    position: relative;
+}
+
+/* HERO */
+.hero {
+    background: url('basket2.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h2 {
+    font-size: 60px;
+    max-width: 600px;
+}
+
+/* CONTENT */
+.content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.content h2 {
+    font-size: 42px;
+}
+
+.content p {
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+.content img {
+
+    width: 60%;
+    display: block;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+
+/* GRID JUGADORES */
+.players {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.player {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.player:hover {
+    transform: translateY(-10px) scale(1.03);
+    background: rgba(255,122,0,0.2);
+}
+
+.player img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* CULTURA BLOQUES */
+    .cultura-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.cultura-card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.cultura-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,122,0,0.2);
+}
+
+.cultura-card p {
+    color: #cfcfcf;
+}
+
+.cultura-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ff7a00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cultura-link:hover {
+    text-decoration: underline;
+}
+
+
+.cultura-box {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.cultura-box:hover {
+    background: rgba(255,122,0,0.2);
+}
+
+/* VIDEO */
+iframe {
+    width: 100%;
+    height: 400px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+/* CARDS */
+.cards {
+    display: flex;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.4s;
+    flex: 1;
+    backdrop-filter: blur(5px);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,122,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BASKETBALL HUB</h1>
+    <nav>
+        <a href="#" onclick="showSection('inicio'); return false;">Inicio</a>
+        <a href="#" onclick="showSection('historia'); return false;">Historia</a>
+        <a href="#" onclick="showSection('jugadores'); return false;">Jugadores</a>
+        <a href="#" onclick="showSection('cultura'); return false;">Cultura</a>
+    </nav>
+</header>
+
+<section id="inicio" class="section active hero">
+    <h2>Basketball is not just a game.It´s a culture.</h2>
+    <p>Desde la calle hasta la NBA, el basketball define identidad, estilo y comunidad.</p>
+
+     <div class="cards">
+        <div class="card">
+            <h3>Historia</h3>
+            <p>El origen de un fenómeno global.</p>
+        </div>
+
+        <div class="card">
+            <h3>Jugadores</h3>
+            <p>Iconos que trascendieron el deporte.</p>
+        </div>
+
+        <div class="card">
+            <h3>Cultura</h3>
+            <p>Moda, música y estilo urbano.</p>
+        </div>
+
+
+</section>
+
+<section id="historia" class="section">
+    <div class="content">
+        <h2>Historia</h2>
+        <p>El creador del basquetbol fue James Naismith que, luego de graduarse en teología del Presbyterian Collage en Montreal, se anotó para estudiar educación física en el Springfield Collage con Luther Halsey Gulik (reconocido como el “padre de la educación física”).
+Durante un curso de psicología del juego, Gulik planteó la necesidad de crear una nueva disciplina capaz de desempeñarse en un ambiente cerrado para practicarla durante la época invernal (cuando no podían jugar al fútbol). En respuesta, Naismith se dedicó a idear un nuevo deporte que resultara fácil de asimilar, pero lo suficientemente complejo para que despertara interés.
+
+Se inspiró en varias disciplinas de la época, como, el rugby estadunidense (por los pases), el rugby inglés (por los saltos) y en el “pato en una roca”, un juego de su infancia en el que el tanto se realizaba al lanzar la pelota y embocarla en una cesta ubicada a una altura considerable. El basketball nace en 1891 y evoluciona hasta convertirse en un fenómeno global que impacta la cultura, el entretenimiento y el marketing deportivo.</p>
+        <img src="historia.jpg">
+    </div>
+</section>
+
+<section id="jugadores" class="section">
+    <div class="content">
+        <h2>Jugadores Icónicos</h2>
+
+        <div class="players">
+
+            <div class="player">
+                <h3>Michael Jordan</h3>
+                <img src="jordan.jpg">
+            </div>
+
+            <div class="player">
+                <h3>LeBron James</h3>
+                <img src="lebron.jpg">
+            </div>
+
+            <div class="player">
+                <h3>Kobe Bryant</h3>
+                <img src="kobe.jpg">
+            </div>
+
+            <div class="player">
+                <h3>Stephen Curry</h3>
+                <img src="curry.jpg">
+            </div>
+
+            <div class="player">
+                <h3>Kevin Durant</h3>
+                <img src="durant.jpg">
+            </div>
+
+            <div class="player">
+                <h3>Giannis Antetokounmpo</h3>
+                <img src="giannis.jpg">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="cultura" class="section">
+    <div class="content">
+        <h2>Cultura</h2>
+
+      <div class="cultura-grid">
+
+    <div class="cultura-card">
+        <h3>Moda & Sneakers</h3>
+        <p>El impacto de los sneakers como Air Jordan redefinió la industria del streetwear.</p>
+        <a href="https://www.nike.com/jordan" target="_blank" class="cultura-link">
+            Ver más →
+        </a>
+    </div>
+
+    <div class="cultura-card">
+        <h3>Música & Lifestyle</h3>
+        <p>El basketball y el hip-hop comparten una identidad cultural que influye en generaciones.</p>
+        <a href="https://www.complex.com/sneakers/" target="_blank" class="cultura-link">
+            Explorar →
+        </a>
+    </div>
+
+    <div class="cultura-card">
+        <h3>Marketing Deportivo</h3>
+        <p>Las marcas utilizan el basketball como plataforma global para conectar con audiencias.</p>
+        <a href="https://www.forbes.com/sportsmoney/" target="_blank" class="cultura-link">
+            Leer artículo →
+        </a>
+    </div>
+
+</div> 
+
+</section>
+
+<script>
+function showSection(id) {
+    const sections = document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+
+    const selected = document.getElementById(id);
+    selected.classList.add('active');
+    
+    // Asegura que la página vuelva arriba al cambiar de pestaña
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
